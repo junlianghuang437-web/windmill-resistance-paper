@@ -1,0 +1,300 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage{titling}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{doi}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\res}{\mathcal{R}}
+\setlength{\droptitle}{-1.5em}
+\setlength{\textfloatsep}{14pt plus 2pt minus 4pt}
+
+\title{Two-valued effective resistance and the spectral\\
+       determination of windmill graphs}
+\author{Junliang Huang\\[2pt]
+        \small Huazhong University of Science and Technology, Wuhan 430074, China}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(G\) be a finite connected simple graph whose edges are unit resistors.
+Suppose the effective resistances over all distinct vertex pairs take exactly
+two values \(0<a<b\). We prove that \(b\leq 2a\), with equality precisely when
+\(G\) consists of at least two equal-sized complete graphs sharing a single
+vertex. The main step uses Kirchhoff's current law at one grounded vertex to
+show that some triple has pairwise resistances \(a,a,b\). The equality case
+then follows from the triangle equality for resistance distance. Consequently,
+every windmill formed from equal-sized complete graphs is determined up to
+isomorphism by its multiset of pairwise effective resistances. This resolves
+the general windmill case raised by Li, Pan, and Liu. A weighted triangle
+shows that the ratio can be arbitrarily large when edge resistances vary.
+\end{abstract}
+
+\noindent\textbf{Keywords.}
+Effective resistance, resistance spectrum, windmill graph, cut vertex.
+
+\section{Introduction}
+
+Replacing each edge of a connected graph by a unit resistor defines an
+effective resistance \(R_G(x,y)\) between every two vertices \(x\) and \(y\).
+This quantity is a metric on the vertex set \citep{KleinRandic1993}. We call
+the multiset
+\[
+  \res(G)=\{\!\{\,R_G(x,y):\{x,y\}\subseteq V(G),\ x\ne y\,\}\!\}
+\]
+the \emph{resistance spectrum}. Each unordered pair contributes once. The
+multiset retains the value and its multiplicity but discards the identity of
+the two vertices. Nonisomorphic graphs can have the same resistance spectrum
+\citep{XuZhouPan2025}, so identifying a graph from these data requires
+additional structure.
+
+For integers \(m,k\geq 2\), write \(W(m,k)\) for the graph formed from \(m\)
+copies of \(K_k\) by identifying one vertex from each copy to a common vertex.
+We call each copy of \(K_k\) a blade. Resistance distances and Kirchhoff
+indices of windmill graphs were computed by Sardar and Xu
+\citep{SardarXu2025}. Sardar and Bu studied resistance-spectral
+determination for the cycle-based Dutch windmill family
+\citep{SardarBu2026}. For the clique-based family, Li, Pan, and Liu proved
+resistance-spectral determination of \(W(m,4)\) and raised the case of blade
+order at least five in their concluding remarks
+\citep[Theorem~3.2 and Section~5]{LiPanLiu2026}.
+
+\begin{theorem}\label{thm:main}
+Suppose \(G\) is a finite connected simple graph with unit edge resistances,
+and the effective resistances between distinct vertices take exactly two
+values \(0<a<b\). Then \(b\leq 2a\). Equality holds if and only if \(G\)
+has a cut vertex, or equivalently if \(G\) is isomorphic to \(W(m,k)\)
+for some \(m,k\geq 2\). In the equality case, \(k=2/a\).
+\end{theorem}
+
+\section{Grounded voltages}
+
+For a vertex \(u\), let \(V^{u}_{y}(z)\) denote the voltage at \(z\) when
+one unit of current enters at \(y\ne u\) and leaves at the grounded vertex
+\(u\). We abbreviate \(R_G(x,y)\) by \(R(x,y)\) when the graph is fixed.
+Set \(R(x,x)=0\).
+Let \(M\) be the inverse of the Laplacian with the row and column of \(u\)
+deleted. This inverse exists because the graph is connected.
+For \(y,z\ne u\), the grounded current equation gives
+\(V^{u}_{y}(z)=M_{zy}\) and \(R(u,y)=M_{yy}\). For distinct \(y,z\ne u\),
+injecting at \(y\) and extracting at \(z\) gives
+\(R(y,z)=M_{yy}+M_{zz}-2M_{zy}\), using the symmetry of \(M\). It follows
+that
+\begin{equation}\label{eq:voltage}
+  V^{u}_{y}(z)
+  = \frac{R(u,y)+R(u,z)-R(y,z)}{2}.
+\end{equation}
+This identity also holds for \(z=u\), with voltage zero. With unit edge
+conductances, Kirchhoff's current law at \(u\) gives
+\begin{equation}\label{eq:ground}
+  \sum_{z\sim u} V^{u}_{y}(z)=1,
+\end{equation}
+where \(z\sim u\) means that \(z\) and \(u\) are adjacent.
+Equivalently, \eqref{eq:voltage} and \eqref{eq:ground} give the local
+resistance identity in \citet[Lemma~2.1]{LiPanLiu2026}.
+
+\begin{lemma}[Resistance triangle equality]\label{lem:triangle}
+For distinct \(x,c,z\),
+\(R(x,z)\leq R(x,c)+R(c,z)\). Equality holds if and only if \(x\) and \(z\)
+are in different components of \(G-c\).
+\end{lemma}
+
+\begin{proof}
+This characterization is standard \citep[Proposition~3.2]{KellerMuench2019}.
+For completeness, ground \(c\) and inject a unit current at \(z\).
+In each component of \(G-c\) that does not contain \(z\), all voltages
+are zero by uniqueness for the Dirichlet problem with boundary \(c\).
+In the component containing \(z\), the voltage is positive at \(z\)
+because \(V^{c}_{z}(z)=R(c,z)>0\). All other vertices in this component
+are harmonic. The minimum principle with boundary values
+\(V^{c}_{z}(c)=0\) and \(V^{c}_{z}(z)>0\) gives nonnegative voltages.
+If a vertex in the component had voltage zero, harmonicity would propagate
+the zero along a path to \(z\) in \(G-c\), a contradiction. Thus
+\(V^c_z(x)\geq 0\), and it vanishes exactly when \(x\) and \(z\) are
+in different components. The claim follows from \eqref{eq:voltage}.
+\end{proof}
+
+\begin{lemma}[Constant resistance]\label{lem:constant}
+If a connected simple unit-resistance graph on \(k\geq 2\) vertices
+has the same resistance \(a\) between every two distinct vertices, then
+it is \(K_k\) and \(a=2/k\). Conversely \(K_k\) has this constant
+resistance.
+\end{lemma}
+
+\begin{proof}
+The lemma follows from the weighted characterization of
+\citet[Theorem~III.11]{DorflerBullo2013}. Here is a direct proof for unit
+edge resistances.
+Fix \(u\) and let \(d\) be its degree. If \(y\ne u\), then
+\eqref{eq:voltage} gives voltage \(a\) at \(y\) and \(a/2\) at every vertex
+other than \(u\) and \(y\). Equation~\eqref{eq:ground} becomes
+\[
+  1=\frac a2\bigl(d+\mathbf{1}_{\{u\sim y\}}\bigr).
+\]
+Thus the adjacency indicator is constant as \(y\) varies. Since \(u\) has
+a neighbor, it is adjacent to every other vertex. This holds for every
+\(u\), so the graph is \(K_k\), and the displayed identity gives \(a=2/k\).
+Conversely, all unordered pairs in \(K_k\) are equivalent under its
+automorphisms, so its resistances are constant and the same formula applies.
+\end{proof}
+
+\section{The sharp bound and its equality case}
+
+\begin{lemma}\label{lem:triple}
+Under the hypotheses of Theorem~\ref{thm:main}, some three vertices
+have pairwise effective resistances \(a,a,b\).
+\end{lemma}
+
+\begin{proof}
+Suppose there is no such triple. Declare two vertices equivalent if they
+coincide or have mutual resistance \(a\). The absence of an \(a,a,b\)
+triple gives transitivity. Hence distinct vertices in the same class have
+resistance \(a\), and vertices in different classes have resistance \(b\).
+Both values occur, so there are at least two classes and some class
+contains at least two vertices.
+
+Since \(G\) is connected, a class with at least two vertices has an edge
+\(uv\) to its complement, with \(u\) in the class. Choose \(w\ne u\) in
+the class of \(u\), and write \(d\) for the degree of \(u\).
+For every \(z\notin\{u,w\}\), we have \(R(u,z)=R(w,z)\). Ground \(u\)
+and inject at \(w\). The voltage is \(a\) at \(w\) and \(a/2\) at
+all other vertices except the ground, so
+\begin{equation}\label{eq:small}
+  1=\frac{a}{2}\bigl(d+\mathbf{1}_{\{u\sim w\}}\bigr)
+  \leq \frac{(d+1)a}{2}.
+\end{equation}
+Now inject at \(v\) with the same ground. The neighbor \(v\) has
+voltage \(b\). Every other neighbor \(z\) of \(u\) satisfies
+\(R(u,z)\geq a\) and \(R(v,z)\leq b\), so \eqref{eq:voltage}
+gives \(V^u_v(z)\geq a/2\). Therefore
+\begin{equation}\label{eq:large}
+  1\geq b+\frac{(d-1)a}{2}.
+\end{equation}
+Combining \eqref{eq:small} and \eqref{eq:large} yields \(b\leq a\),
+a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Apply Lemma~\ref{lem:triangle} to the \(a,a,b\) triple from
+Lemma~\ref{lem:triple} to obtain \(b\leq 2a\). If \(b=2a\), the common
+endpoint of the two pairs of resistance \(a\) separates the endpoints of
+the pair of resistance \(b\). In particular, \(G\) has a cut vertex.
+
+Suppose \(c\) is a cut vertex. For any \(x\ne c\), choose \(z\) in a
+different component of \(G-c\) from \(x\). Then
+\[
+  2a\leq R(x,c)+R(c,z)=R(x,z)\leq b\leq 2a.
+\]
+It follows that \(b=2a\) and \(R(x,c)=a\) for every \(x\ne c\).
+If \(x,z\) are distinct vertices in the same component of \(G-c\),
+the strict case of Lemma~\ref{lem:triangle} gives \(R(x,z)<2a\), hence
+\(R(x,z)=a\).
+
+For each component \(C\) of \(G-c\), let \(H\) be the subgraph induced by
+\(C\cup\{c\}\). A current injection and extraction in \(H\) induces no
+current outside \(H\). Indeed, subtract the voltage of \(c\) from all
+voltages. Every other component of \(G-c\) then solves the homogeneous
+Dirichlet problem with zero boundary value at \(c\). Thus the resistances
+in \(H\) equal those in \(G\) for the same pairs. All are \(a\) for
+distinct vertices of \(H\). By Lemma~\ref{lem:constant}, each such
+subgraph is \(K_k\) with the same order \(k=2/a\). They intersect only
+at \(c\), so \(G\) is a windmill.
+
+Conversely, each blade of \(W(m,k)\) has constant resistance \(2/k\) by
+Lemma~\ref{lem:constant} and the same Dirichlet argument. A pair of
+vertices in distinct blades, neither equal to the common vertex, has
+resistance \(4/k\) by Lemma~\ref{lem:triangle}. Both values occur for
+\(m,k\geq 2\), and their ratio is two.
+\end{proof}
+
+\section{Recovering a windmill from its spectrum}
+
+\begin{corollary}\label{cor:windmill}
+For every \(m,k\geq 2\), the resistance spectrum of \(W(m,k)\) determines
+it up to isomorphism among finite connected simple unit-resistance graphs.
+\end{corollary}
+
+\begin{proof}
+The two values in \(\res(W(m,k))\) are \(2/k\) and \(4/k\).
+By Theorem~\ref{thm:main}, any graph with the same spectrum is a
+windmill with blade order \(k\). The cardinality of the multiset,
+counting multiplicities, is \(\binom{N}{2}\), which determines the
+order \(N\). The number of blades is then \((N-1)/(k-1)=m\).
+\end{proof}
+
+The multiplicities of \(2/k\) and \(4/k\) are \(m\binom{k}{2}\) and
+\(\binom{m}{2}(k-1)^2\), respectively. The first comes from pairs in one
+blade, including pairs incident to the common vertex. The second comes
+from pairs lying in different components after deleting that vertex.
+For instance, the 36 readings of \(W(2,5)\) comprise twenty copies of
+\(2/5\) and sixteen copies of \(4/5\) (Figure~\ref{fig:windmill}).
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=0.88cm,y=0.88cm,line width=0.45pt]
+    \coordinate (c) at (0,0);
+    \foreach \i/\theta in {1/72,2/144,3/216,4/288}{
+      \coordinate (L\i) at ({-1.4+1.4*cos(\theta)},{1.4*sin(\theta)});
+      \coordinate (R\i) at ({1.4-1.4*cos(\theta)},{1.4*sin(\theta)});
+    }
+    \foreach \side in {L,R}{
+      \foreach \i in {1,2,3,4}{
+        \draw (\side\i) -- (c);
+      }
+      \foreach \i/\j in {1/2,1/3,1/4,2/3,2/4,3/4}{
+        \draw (\side\i) -- (\side\j);
+      }
+      \foreach \i in {1,2,3,4}{
+        \fill (\side\i) circle[radius=1.8pt];
+      }
+    }
+    \fill (c) circle[radius=2.45pt];
+    \node[above=2pt] at (c) {\(c\)};
+  \end{tikzpicture}
+  \caption{The windmill \(W(2,5)\). Two copies of \(K_5\) share a single
+  vertex \(c\). All edges represent unit resistors.}
+  \label{fig:windmill}
+\end{figure}
+
+\section{Unequal edge resistances}
+
+The upper bound depends on equal edge resistances. To see this, take a
+triangle with edge resistances \(1,t,t\) for \(t>1\). The endpoints of the
+edge of resistance \(1\) have effective resistance \(a_t\), and the
+other two pairs have effective resistance \(b_t\). Series and parallel
+reduction gives
+\[
+  a_t=\frac{2t}{1+2t},\qquad
+  b_t=\frac{t(1+t)}{1+2t},\qquad
+  \frac{b_t}{a_t}=\frac{1+t}{2}.
+\]
+At \(t=3\), the ratio is two although the triangle has no cut vertex.
+As \(t\) increases, the ratio grows without bound.
+
+\section*{Data availability}
+
+The results are analytical and use no datasets.
+
+\section*{Acknowledgments}
+
+\noindent\textbf{Generative AI disclosure.}
+OpenAI Codex was used to identify the published problem, develop and check
+the proof, and prepare this manuscript draft.
+% Before submission, describe the human authors' verification and revision
+% after they have performed it, and confirm the journal's disclosure wording.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}
